@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShiPost</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .github-bg {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #21262d 100%);
+        }
+        .github-surface {
+            background-color: #1a1f23;
+        }
+        .github-border {
+            border-color: #2d3748;
+        }
+        .github-text-primary {
+            color: #f0f6fc;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+        .github-text-secondary {
+            color: #8b949e;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+        }
+        .github-text-muted {
+            color: #7d8590;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+        }
+        .github-blue {
+            color: #79c0ff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            font-weight: 600;
+        }
+        .github-green {
+            color: #56d363;
+        }
+        .github-orange {
+            color: #f79066;
+        }
+        .github-purple {
+            color: #a371f7;
+        }
+        .github-cyan {
+            color: #1f6feb;
+        }
+        .github-pink {
+            color: #ec4899;
+        }
+        .github-yellow {
+            color: #d29922;
+        }
+        .github-hover:hover {
+            background-color: #21262d;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 12px rgba(121, 192, 255, 0.15);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .github-button {
+            background: linear-gradient(135deg, #238636, #2ea043);
+            color: white;
+            border: 1px solid rgba(240, 246, 252, 0.2);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .github-button:hover {
+            background: linear-gradient(135deg, #2ea043, #1f883d);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 12px rgba(121, 192, 255, 0.25);
+        }
+        .github-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .github-button:hover::before {
+            opacity: 1;
+        }
+        .github-input {
+            background-color: #0d1117;
+            border: 1px solid #2d3748;
+            color: #c9d1d9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            padding: 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+        }
+        .github-input:focus {
+            border-color: #79c0ff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(121, 192, 255, 0.15);
+            background-color: #0d1117;
+        }
+        .github-card {
+            background-color: #1a1f23;
+            border: 1px solid #2d3748;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .github-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(121, 192, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .github-card:hover::before {
+            opacity: 1;
+        }
+        .github-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .github-scale:hover {
+            transform: scale(1.01);
+        }
+        .github-glow:hover {
+            box-shadow: 0 0 0 4px rgba(121, 192, 255, 0.3);
+        }
+        @keyframes github-fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .github-animate {
+            animation: github-fade-in 0.6s ease-out;
+        }
+        .gradient-github {
+            background: linear-gradient(135deg, #79c0ff 0%, #a371f7 50%, #f79066 100%);
+        }
+        .gradient-github-green {
+            background: linear-gradient(135deg, #56d363 0%, #79c0ff 50%, #a371f7 100%);
+        }
+        .gradient-github-purple {
+            background: linear-gradient(135deg, #a371f7 0%, #f79066 50%, #d29922 100%);
+        }
+        .gradient-github-cyan {
+            background: linear-gradient(135deg, #1f6feb 0%, #79c0ff 50%, #a371f7 100%);
+        }
+        .gradient-github-pink {
+            background: linear-gradient(135deg, #ec4899 0%, #a371f7 50%, #d29922 100%);
+        }
+        .professional-shadow {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        .professional-shadow-lg {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        .prose-text {
+            line-height: 1.7;
+            color: #e6edf3;
+        }
+        .code-block {
+            background-color: #0d1117;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Droid Sans Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: auto;
+            tab-size: 4;
+        }
+        .avatar-ring {
+            box-shadow: 0 0 0 2px rgba(121, 192, 255, 0.3);
+        }
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 2px solid;
+        }
+        .status-online {
+            background-color: #56d363;
+            border-color: #56d363;
+        }
+        .status-away {
+            background-color: #8b949e;
+            border-color: #8b949e;
+        }
+        .status-busy {
+            background-color: #f79066;
+            border-color: #f79066;
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 4px rgba(121, 192, 255, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(121, 192, 255, 0.6); }
+            100% { box-shadow: 0 0 0 4px rgba(121, 192, 255, 0.6); }
+        }
+        .loading-skeleton {
+            background: linear-gradient(90deg, #2d3748 0%, #1a1f23 50%, #21262d 100%);
+            background-size: 200% 100%;
+            border-radius: 6px;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .badge {
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .badge-primary {
+            background: linear-gradient(135deg, #79c0ff, #a371f7);
+            color: white;
+        }
+        .badge-secondary {
+            background: #7d8590;
+            color: white;
+        }
+        .badge-success {
+            background: linear-gradient(135deg, #3fb950, #58a6ff);
+            color: white;
+        }
+        .badge-warning {
+            background: linear-gradient(135deg, #f85149, #d29922);
+            color: white;
+        }
+        .badge-error {
+            background: linear-gradient(135deg, #f85149, #ec4899);
+            color: white;
+        }
+    </style>
+</head>
+<body class="github-bg">
+    <!-- Top Navigation Bar - GitHub Style -->
+    <header class="github-surface border-b border-github-border fixed top-0 left-0 right-0 z-50 professional-shadow">
+        <div class="flex items-center justify-between px-6 py-4">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 gradient-github rounded-xl flex items-center justify-center professional-shadow">
+                    <span class="text-white font-bold">SH</span>
+                </div>
+                <span class="text-xl font-bold github-text-primary">ShiPost</span>
+            </div>
+            
+            <!-- Top Icons -->
+            <div class="flex items-center space-x-2">
+                <button class="relative p-3 rounded-lg github-hover github-transition">
+                    <span class="text-xl">🏠</span>
+                </button>
+                <button class="relative p-3 rounded-lg github-hover github-transition">
+                    <span class="text-xl">🔍</span>
+                </button>
+                <button class="relative p-3 rounded-lg github-hover github-transition">
+                    <span class="text-xl">📧</span>
+                    <span class="absolute -top-1 -right-1 badge badge-primary">3</span>
+                </button>
+                <button class="relative p-3 rounded-lg github-hover github-transition">
+                    <span class="text-xl">🔔</span>
+                    <span class="absolute -top-1 -right-1 badge badge-warning">5</span>
+                </button>
+                <button class="p-3 rounded-lg github-hover github-transition">
+                    <span class="text-xl">➕</span>
+                </button>
+                <button class="p-3 rounded-lg github-hover github-transition">
+                    <div class="w-8 h-8 github-bg rounded-full flex items-center justify-center">
+                        <span class="text-github-text-muted text-xs font-bold">JD</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="flex h-screen overflow-hidden pt-16">
+        <!-- Main Content -->
+        <div class="flex-1 flex">
+            <!-- Feed - Professional Layout -->
+            <main class="flex-1 overflow-y-auto">
+                <div class="max-w-3xl mx-auto p-6">
+                    <!-- Create Post Section -->
+                    <div class="github-card p-6 mb-8 github-animate professional-shadow-lg">
+                        <div class="text-center mb-6">
+                            <h2 class="text-xl font-bold github-text-primary mb-2">Create Post</h2>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-16 h-16 github-bg rounded-full flex items-center justify-center professional-shadow-lg">
+                                <span class="text-github-text-muted text-xl font-bold">JD</span>
+                            </div>
+                            <div class="flex-1">
+                                <textarea 
+                                    placeholder="Share your thoughts with the community..." 
+                                    class="w-full github-input rounded-lg p-4 text-base github-transition resize-none"
+                                    rows="4"
+                                ></textarea>
+                                <div class="flex items-center justify-between mt-4">
+                                    <div class="flex items-center space-x-3">
+                                        <button class="github-button px-4 py-2 text-sm rounded github-transition">
+                                            <span class="mr-2">📝</span> Rich Text
+                                        </button>
+                                        <button class="github-button px-4 py-2 text-sm rounded github-transition">
+                                            <span class="mr-2">🖼️</span> Attach Media
+                                        </button>
+                                        <button class="github-button px-4 py-2 text-sm rounded github-transition">
+                                            <span class="mr-2">😊</span> Add Feeling
+                                        </button>
+                                    </div>
+                                    <button class="github-button px-6 py-2 text-sm rounded github-transition">
+                                        Share Post
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Posts Feed -->
+                    <div class="space-y-8">
+                        <!-- Post 1 -->
+                        <div class="github-card p-6 github-animate github-scale github-transition professional-shadow-lg">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-16 h-16 gradient-github-green rounded-full flex items-center justify-center professional-shadow-lg avatar-ring">
+                                        <span class="text-white font-bold text-xl">SW</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center space-x-2 mb-2">
+                                            <h3 class="font-bold github-text-primary text-lg">sarahwilson</h3>
+                                            <span class="badge badge-success ml-2">Pro</span>
+                                        </div>
+                                        <p class="text-sm github-text-secondary">published 2 hours ago</p>
+                                    </div>
+                                </div>
+                                <button class="github-text-muted hover:text-white github-transition">
+                                    <span class="text-xl">⋯</span>
+                                </button>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h3 class="font-bold github-text-primary text-xl mb-3">🎨 Portfolio Launch Celebration!</h3>
+                                <p class="github-text-muted text-base leading-relaxed mb-4">
+                                    Excited to announce the launch of my new design portfolio! 🚀 This represents months of hard work and dedication to creating modern, user-friendly interfaces. Check it out and let me know what you think!
+                                </p>
+                                <div class="github-surface rounded-lg p-4 border border-github-border">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <span class="text-2xl">🎨</span>
+                                        <div>
+                                            <p class="font-semibold github-text-primary">Portfolio Showcase</p>
+                                            <p class="text-sm github-text-secondary">sarahwilson.design</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl">🚀</span>
+                                        <div>
+                                            <p class="font-semibold github-text-primary">Modern Tech Stack</p>
+                                            <p class="text-sm github-text-secondary">React • TypeScript • TailwindCSS</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-github-border">
+                            <div class="flex items-center space-x-6">
+                                <button class="flex items-center space-x-3 github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                    <span class="text-lg">👍</span>
+                                    <span class="text-sm font-medium">156</span>
+                                </button>
+                                <button class="flex items-center space-x-3 github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                    <span class="text-lg">💬</span>
+                                    <span class="text-sm font-medium">24</span>
+                                </button>
+                                <button class="flex items-center space-x-3 github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                    <span class="text-lg">🔄</span>
+                                    <span class="text-sm font-medium">12</span>
+                                </button>
+                            </div>
+                            <button class="github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                <span class="text-lg">⭐</span>
+                                <span class="text-sm font-medium">48</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 2 -->
+                    <div class="github-card p-6 github-animate github-scale github-transition professional-shadow-lg">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-16 h-16 gradient-github-purple rounded-full flex items-center justify-center professional-shadow-lg avatar-ring">
+                                    <span class="text-white font-bold text-xl">MC</span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <h3 class="font-bold github-text-primary text-lg">mikechen</h3>
+                                            <span class="badge badge-primary ml-2">Dev</span>
+                                        </div>
+                                        <p class="text-sm github-text-secondary">committed 5 hours ago</p>
+                                    </div>
+                                </div>
+                                <button class="github-text-muted hover:text-white github-transition">
+                                    <span class="text-xl">⋯</span>
+                                </button>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h3 class="font-bold github-text-primary text-xl mb-3">🚀 Advanced React Components Library</h3>
+                                <p class="github-text-muted text-base leading-relaxed mb-4">
+                                    Just published a comprehensive React components library with TypeScript support! This library includes 50+ reusable components, comprehensive documentation, and full TypeScript definitions. Perfect for enterprise applications and large-scale projects.
+                                </p>
+                                <div class="github-surface rounded-lg p-4 border border-github-border">
+                                    <code class="code-block github-blue">
+                                        // Component Library Stats<br>
+                                        const stats = {<br>
+                                        &nbsp;&nbsp;components: 50,<br>
+                                        &nbsp;&nbsp;typescript: true,<br>
+                                        &nbsp;&nbsp;documentation: 'complete',<br>
+                                        &nbsp;&nbsp;downloads: '10k+'<br>
+                                        };
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-github-border">
+                            <div class="flex items-center space-x-6">
+                                <button class="flex items-center space-x-3 github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                    <span class="text-lg">👍</span>
+                                    <span class="text-sm font-medium">234</span>
+                                </button>
+                                <button class="flex items-center space-x-3 github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                    <span class="text-lg">💬</span>
+                                    <span class="text-sm font-medium">67</span>
+                                </button>
+                                <button class="flex items-center space-x-3 github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                    <span class="text-lg">🔄</span>
+                                    <span class="text-sm font-medium">34</span>
+                                </button>
+                            </div>
+                            <button class="github-hover p-3 rounded-lg text-github-text-muted github-transition">
+                                <span class="text-lg">⭐</span>
+                                    <span class="text-sm font-medium">189</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Right Sidebar - GitHub Style -->
+            <aside class="w-80 github-surface border-l border-github-border p-4">
+                <!-- Messages Section -->
+                <div class="github-card p-4 mb-4 github-animate">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-medium github-text-primary">Messages</h3>
+                        <button class="github-blue text-sm hover:underline">View all</button>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 p-2 rounded github-hover cursor-pointer github-transition">
+                            <div class="relative">
+                                <div class="w-10 h-10 github-bg rounded-full flex items-center justify-center">
+                                    <span class="text-github-text-muted font-bold">LP</span>
+                                </div>
+                                <div class="absolute bottom-0 right-0 w-3 h-3 bg-github-green rounded-full border-2 border-github-border"></div>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium github-text-primary">Lisa Park</p>
+                                <p class="text-xs github-text-secondary">Hey! How are you doing?</p>
+                            </div>
+                            <span class="text-xs github-text-secondary">2:30 PM</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-2 rounded github-hover cursor-pointer github-transition">
+                            <div class="relative">
+                                <div class="w-10 h-10 github-bg rounded-full flex items-center justify-center">
+                                    <span class="text-github-text-muted font-bold">AT</span>
+                                </div>
+                                <div class="absolute bottom-0 right-0 w-3 h-3 bg-github-green rounded-full border-2 border-github-border"></div>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium github-text-primary">Alex Turner</p>
+                                <p class="text-xs github-text-secondary">Thanks for the follow!</p>
+                            </div>
+                            <span class="text-xs github-text-secondary">1:15 PM</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-2 rounded github-hover cursor-pointer github-transition">
+                            <div class="w-10 h-10 github-bg rounded-full flex items-center justify-center">
+                                <span class="text-github-text-muted font-bold">ER</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium github-text-primary">Emily Rodriguez</p>
+                                <p class="text-xs github-text-secondary">Check out my new post!</p>
+                            </div>
+                            <span class="text-xs github-text-secondary">12:45 PM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- GitHub Style Repository Suggestions -->
+                <div class="github-card p-4 github-animate">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-medium github-text-primary">Repositories</h3>
+                        <button class="github-blue text-sm hover:underline">Explore</button>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="github-hover p-3 rounded cursor-pointer github-transition">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-github-blue to-github-green rounded flex items-center justify-center">
+                                    <span class="text-white font-bold text-xs">JS</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium github-text-primary">javascript-starter</p>
+                                    <p class="text-xs github-blue">Updated 2 hours ago</p>
+                                    <p class="text-xs github-text-secondary mt-1">A modern JavaScript starter template with best practices</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="github-hover p-3 rounded cursor-pointer github-transition">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-github-green to-github-blue rounded flex items-center justify-center">
+                                    <span class="text-white font-bold text-xs">RC</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium github-text-primary">react-components</p>
+                                    <p class="text-xs github-blue">Updated 5 hours ago</p>
+                                    <p class="text-xs github-text-secondary mt-1">Reusable React components with TypeScript</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="github-hover p-3 rounded cursor-pointer github-transition">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gradient-to-br from-github-orange to-github-red rounded flex items-center justify-center">
+                                    <span class="text-white font-bold text-xs">UI</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium github-text-primary">ui-design-system</p>
+                                    <p class="text-xs github-blue">Updated 1 day ago</p>
+                                    <p class="text-xs github-text-secondary mt-1">Complete UI design system for modern apps</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Trending Topics -->
+                <div class="github-card p-4 github-animate">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-medium github-text-primary">Trending Topics</h3>
+                        <button class="github-blue text-sm hover:underline">See all</button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-2 rounded github-hover cursor-pointer github-transition">
+                            <span class="text-sm github-text-primary">#webdevelopment</span>
+                            <span class="text-xs github-text-secondary">2.3k posts</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded github-hover cursor-pointer github-transition">
+                            <span class="text-sm github-text-primary">#reactjs</span>
+                            <span class="text-xs github-text-secondary">1.8k posts</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 rounded github-hover cursor-pointer github-transition">
+                            <span class="text-sm github-text-primary">#design</span>
+                            <span class="text-xs github-text-secondary">1.2k posts</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</body>
+</html>
